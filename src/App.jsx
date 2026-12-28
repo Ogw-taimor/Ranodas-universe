@@ -60,7 +60,7 @@ function pointsFor(i){
     if(i<cursor+count){
       const col=i-cursor;
       const step=Math.min(64,window.innerWidth*.082);
-      const yStep=Math.min(43,window.innerHeight*.061);
+      const yStep=Math.min(52,window.innerHeight*.078);
       return {x:(col-(count-1)/2)*step,y:(row-3.5)*yStep};
     }
     cursor+=count;
