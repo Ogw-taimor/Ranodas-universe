@@ -7,3 +7,20 @@
 .flower-3d-wrap{position:relative;width:min(100%,720px);height:min(78vw,620px);min-height:420px;margin:-5px auto 15px;cursor:grab;touch-action:none;z-index:1}.flower-3d-wrap:active{cursor:grabbing}.flower-3d-wrap canvas{outline:none}.drag-hint{position:absolute;bottom:32px;left:0;right:0;text-align:center;font-size:8px;letter-spacing:.27em;color:#b8899d;pointer-events:none}
 .flower-page-copy{position:relative;max-width:950px;margin:15px auto 0;text-align:center;z-index:1}.flower-page-copy h2{font-size:clamp(3.3rem,7vw,5.5rem);margin:20px 0 48px}.flower-page-compliments{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;text-align:left}.flower-page-compliments article{padding:23px 22px;border:1px solid #e9a5bd24;background:linear-gradient(145deg,#ffffff0b,#ffffff03);min-height:130px}.flower-page-compliments b{font:italic 23px 'Playfair Display',serif;color:#f2b2ca}.flower-page-compliments p{font-size:11px;line-height:1.9;color:#bba8b1;margin:9px 0 0}.flower-page-signoff{font:italic 22px 'Playfair Display',serif;color:#f2b2ca;margin:48px 0 15px}
 @media(max-width:700px){.flower-page{padding:100px 18px 65px}.flower-back{top:17px;left:15px;font-size:8px}.flower-3d-wrap{height:115vw;min-height:390px;max-height:520px;margin:0 auto}.flower-page-compliments{grid-template-columns:repeat(2,1fr);gap:9px}.flower-page-compliments article{padding:16px 13px;min-height:140px}.flower-page-compliments b{font-size:19px}.flower-page-compliments p{font-size:10px}.flower-page-heading>p:last-child{max-width:300px;margin:0 auto;line-height:1.8}}
+
+/* Heart typography arranged in a clean, framed silhouette */
+.heart-stage-inner{width:min(100%,900px);height:min(88vh,760px);max-height:760px;display:grid;place-items:center;position:relative;isolation:isolate}
+.heart-frame{position:absolute;width:min(78%,690px);height:88%;overflow:visible;z-index:-1;filter:drop-shadow(0 0 16px #ef8caf35)}
+.heart-frame path{fill:#e98eae08;stroke:#e9a5bd85;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.heart-word-cloud{position:absolute;inset:0;pointer-events:none}
+.heart-word{width:clamp(45px,8.2vw,64px);white-space:normal;line-height:1.05;text-align:center;gap:3px}
+.heart-word>span{font-size:clamp(8px,1.05vw,12px);line-height:1.15;overflow-wrap:anywhere}
+.heart-word small{font-size:5px;letter-spacing:.08em;opacity:.72}
+@media(max-width:700px){
+ .heart-stage{min-height:500px}
+ .heart-stage-inner{width:100%;height:min(78vh,620px);min-height:470px}
+ .heart-frame{width:96%;height:78%}
+ .heart-word{width:clamp(31px,8.6vw,44px);gap:2px}
+ .heart-word>span{font-size:clamp(6px,1.75vw,8px);line-height:1.05}
+ .heart-word small{font-size:3.7px;letter-spacing:0}
+}
