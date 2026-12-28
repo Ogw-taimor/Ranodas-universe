@@ -15,15 +15,15 @@ function ParticleHeart(){
    const t=i/count*Math.PI*2,fill=.12+.88*Math.sqrt(rand(i*3));
    const x=16*Math.pow(Math.sin(t),3)*fill;
    const y=(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*fill;
-   particles.push({sx:(rand(i*5)-.5)*w*1.4,sy:(rand(i*7)-.5)*h*1.4,x,y,z:(rand(i*11)-.5)*2,r:.65+rand(i*13)*1.25,a:.4+rand(i*17)*.55});
+   particles.push({sx:(rand(i*5)-.5)*1.4,sy:(rand(i*7)-.5)*1.4,x,y,z:(rand(i*11)-.5)*2,r:.65+rand(i*13)*1.25,a:.4+rand(i*17)*.55});
   }
   function draw(){
    if(!w||!h)return;
    ctx.clearRect(0,0,w,h);
    const p=progress.value,e=p*p*(3-2*p),unit=Math.min(14.5,w*.032),cx=w/2,cy=h/2;
    for(const q of particles){
-    const x=(q.sx*(1-e)+q.x*unit*e)+cx;
-    const y=(q.sy*(1-e)-q.y*unit*e)+cy;
+    const x=(q.sx*w*(1-e)+q.x*unit*e)+cx;
+    const y=(q.sy*h*(1-e)-q.y*unit*e)+cy;
     const depth=1+q.z*.16,alpha=q.a*(.12+.88*e);
     ctx.beginPath();ctx.arc(x,y,Math.max(.35,q.r*depth),0,Math.PI*2);
     ctx.fillStyle='rgba(255,205,224,'+alpha+')';ctx.fill();
