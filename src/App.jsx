@@ -50,6 +50,6 @@ function FlowerPage(){
     </div><p className="flower-page-signoff">You are, quite simply, my favorite kind of beautiful. ♡</p></section>
   </main>;
 }
-export default function App(){return window.location.pathname.replace(/\\/+$/,"")==="/flower"?<FlowerPage/>:<HomePage/>;}
+export default function App(){return window.location.pathname.startsWith("/flower")?<FlowerPage/>:<HomePage/>;}}
 
 function pointsFor(i){const t=i*2.399963,r=Math.sqrt((i+.5)/WORDS.length);const x=16*Math.sin(t)**3*r,y=(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*r;return{x:x*10,y:-y*10}}
