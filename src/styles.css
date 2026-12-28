@@ -37,3 +37,15 @@
  .heart-particle{width:2.5px;height:2.5px}
  .heart-particle:nth-child(7n){width:3px;height:3px}
 }
+
+/* Dense volumetric 3D heart made from hundreds of glowing particles */
+.heart-particle-cloud{transform-style:preserve-3d;perspective:1000px;animation:heartFloat 18s ease-in-out infinite alternate}
+.heart-particle{width:2.4px;height:2.4px;backface-visibility:visible;filter:drop-shadow(0 0 3px #f18aaf)}
+.heart-particle:nth-child(3n){width:2px;height:2px}
+.heart-particle:nth-child(7n){width:3.5px;height:3.5px}
+@keyframes heartFloat{0%{transform:rotateY(-10deg) rotateX(4deg)}100%{transform:rotateY(10deg) rotateX(-4deg)}}
+@media(max-width:700px){
+ .heart-particle-cloud{animation-duration:22s}
+ .heart-particle{width:2px;height:2px}
+ .heart-particle:nth-child(7n){width:3px;height:3px}
+}
