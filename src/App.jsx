@@ -3,9 +3,39 @@ const HER_NAME='Ranad';
 const WORDS=[['I love you','English'],['Je t’aime','French'],['Te amo','Spanish'],['Ti amo','Italian'],['Ich liebe dich','German'],['Seni seviyorum','Turkish'],['Я тебя люблю','Russian'],['愛してる','Japanese'],['사랑해','Korean'],['Eu te amo','Portuguese'],['أنا بحبك','Arabic'],['Σ’ αγαπώ','Greek'],['我爱你','Chinese'],['আমি তোমায় ভালোবাসি','Bengali'],['मैं तुमसे प्यार करता हूँ','Hindi'],['Ik hou van jou','Dutch'],['Kocham cię','Polish'],['Te iubesc','Romanian'],['Volim te','Croatian'],['Jeg elsker deg','Norwegian'],['Aš tave myliu','Lithuanian'],['Mahal kita','Filipino'],['Nakupenda','Swahili'],['ฉันรักคุณ','Thai'],['Обичам те','Bulgarian'],['אני אוהב אותך','Hebrew'],['T’estimo','Catalan'],['Ma armastan sind','Estonian'],['Ljubim te','Slovenian'],['Jeg elsker dig','Danish'],['Miluji tě','Czech'],['Szeretlek','Hungarian'],['Mi amas vin','Esperanto'],['Te sakam','Macedonian'],['Amo-te','Portuguese'],['愛してる','Japanese'],['Te quiero','Spanish'],['Люблю тебя','Russian'],['사랑해요','Korean'],['我爱你','Chinese'],['Aşkım','Turkish'],['Mon amour','French'],['Amore mio','Italian'],['Mein Schatz','German'],['Meu amor','Portuguese'],['حبيبي','Arabic'],['Te iubesc','Romanian'],['Mahal kita','Filipino'],['Nakupenda','Swahili'],['I adore you','English'],['You are my world','English'],['Forever yours','English']];
 function Stars(){const ref=useRef();const pos=useMemo(()=>{const a=new Float32Array(1300*3);for(let i=0;i<1300;i++){a[i*3]=(Math.random()-.5)*18;a[i*3+1]=(Math.random()-.5)*18;a[i*3+2]=(Math.random()-.5)*8-2;}return a;},[]);useFrame(s=>{if(ref.current)ref.current.rotation.y=s.clock.elapsedTime*.009});return <points ref={ref}><bufferGeometry><bufferAttribute attach="attributes-position" count={pos.length/3} array={pos} itemSize={3}/></bufferGeometry><pointsMaterial color="#dca6bb" size={.014} transparent opacity={.7}/></points>}
 function Scene(){return <Canvas camera={{position:[0,0,5.6],fov:42}} dpr={[1,1.6]} gl={{alpha:true,antialias:true}}><ambientLight intensity={1}/><Stars/></Canvas>}
-const HEART_PARTICLES=Array.from({length:1100},(_,i)=>i);
-function ParticleHeart(){return <div className="heart-particle-cloud">{HEART_PARTICLES.map(i=><i className="heart-particle" key={i}/>)}</div>}
-function HomePage(){const audio=useRef(null),root=useRef(null),[music,setMusic]=useState(false),[letter,setLetter]=useState(false);useEffect(()=>{const lenis=new Lenis({lerp:.14});let raf;const loop=t=>{lenis.raf(t);raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop);lenis.on('scroll',ScrollTrigger.update);const ctx=gsap.context(()=>{gsap.from('.eyebrow',{y:14,opacity:0,duration:1,delay:.25});gsap.from('.hero-name',{y:50,opacity:0,duration:1.5,delay:.5,ease:'power4.out'});gsap.from('.hero-sub',{y:15,opacity:0,duration:1,delay:1});gsap.to('.hero-content',{opacity:0,y:-65,scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom 45%',scrub:true}});gsap.fromTo('.heart-particle',{x:i=>Math.sin(i*12.989)*360,y:i=>Math.cos(i*7.233)*300,opacity:0,scale:.25},{x:i=>pointsFor(i).x,y:i=>pointsFor(i).y,z:i=>pointsFor(i).z,opacity:i=>.42+((i*17)%55)/100,scale:i=>.55+((i*13)%85)/100,ease:'none',stagger:.0015,scrollTrigger:{trigger:'.heart-scroll-space',start:'top top',end:'bottom bottom',scrub:.28}});gsap.fromTo('.heart-caption',{opacity:0,y:24},{opacity:1,y:0,scrollTrigger:{trigger:'.heart-section',start:'center 45%',end:'bottom 55%',scrub:true}})},root);return()=>{ctx.revert();lenis.destroy();cancelAnimationFrame(raf)}},[]);const toggle=()=>{if(!audio.current)return;if(music)audio.current.pause();else audio.current.play().catch(()=>{});setMusic(!music)};return <main ref={root}><audio ref={audio} loop src="https://cdn.pixabay.com/audio/2022/10/25/audio_946b1a7f7e.mp3"/><div className="grain"/><div className="scene"><Scene/></div><button className="music" onClick={toggle}><span className={music?'bars playing':'bars'}><i/><i/><i/><i/></span>{music?'Music on':'Play music'}</button><button className="flower-tab" onClick={()=>{window.location.href="/flower"}}>A flower for you <span>✿</span></button>
+function ParticleHeart(){
+ const canvasRef=useRef(null);
+ useEffect(()=>{
+  const canvas=canvasRef.current,ctx=canvas.getContext('2d',{alpha:true});
+  const count=850,particles=[];
+  let w=0,h=0,progress={value:0},frame=0;
+  const rand=n=>{const v=Math.sin((n+1)*78.233)*43758.5453;return v-Math.floor(v)};
+  const resize=()=>{const r=canvas.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,1.5);w=r.width;h=r.height;canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);draw()};
+  for(let i=0;i<count;i++){
+   const t=i/count*Math.PI*2,fill=.12+.88*Math.sqrt(rand(i*3));
+   const x=16*Math.pow(Math.sin(t),3)*fill;
+   const y=(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*fill;
+   particles.push({sx:(rand(i*5)-.5)*w*1.4,sy:(rand(i*7)-.5)*h*1.4,x,y,z:(rand(i*11)-.5)*2,r:.65+rand(i*13)*1.25,a:.4+rand(i*17)*.55});
+  }
+  function draw(){
+   if(!w||!h)return;
+   ctx.clearRect(0,0,w,h);
+   const p=progress.value,e=p*p*(3-2*p),unit=Math.min(14.5,w*.032),cx=w/2,cy=h/2;
+   for(const q of particles){
+    const x=(q.sx*(1-e)+q.x*unit*e)+cx;
+    const y=(q.sy*(1-e)-q.y*unit*e)+cy;
+    const depth=1+q.z*.16,alpha=q.a*(.12+.88*e);
+    ctx.beginPath();ctx.arc(x,y,Math.max(.35,q.r*depth),0,Math.PI*2);
+    ctx.fillStyle='rgba(255,205,224,'+alpha+')';ctx.fill();
+   }
+  }
+  const st=ScrollTrigger.create({trigger:'.heart-scroll-space',start:'top top',end:'bottom bottom',scrub:.12,onUpdate:self=>{progress.value=self.progress;draw()}});
+  resize();window.addEventListener('resize',resize,{passive:true});
+  return()=>{st.kill();window.removeEventListener('resize',resize);cancelAnimationFrame(frame)};
+ },[]);
+ return <canvas className="heart-particle-canvas" ref={canvasRef}/>;
+}
+function HomePage(){const audio=useRef(null),root=useRef(null),[music,setMusic]=useState(false),[letter,setLetter]=useState(false);useEffect(()=>{const lenis=new Lenis({lerp:.14});let raf;const loop=t=>{lenis.raf(t);raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop);lenis.on('scroll',ScrollTrigger.update);const ctx=gsap.context(()=>{gsap.from('.eyebrow',{y:14,opacity:0,duration:1,delay:.25});gsap.from('.hero-name',{y:50,opacity:0,duration:1.5,delay:.5,ease:'power4.out'});gsap.from('.hero-sub',{y:15,opacity:0,duration:1,delay:1});gsap.to('.hero-content',{opacity:0,y:-65,scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom 45%',scrub:true}});gsap.fromTo('.heart-caption',{opacity:0,y:24},{opacity:1,y:0,scrollTrigger:{trigger:'.heart-section',start:'center 45%',end:'bottom 55%',scrub:true}})},root);return()=>{ctx.revert();lenis.destroy();cancelAnimationFrame(raf)}},[]);const toggle=()=>{if(!audio.current)return;if(music)audio.current.pause();else audio.current.play().catch(()=>{});setMusic(!music)};return <main ref={root}><audio ref={audio} loop src="https://cdn.pixabay.com/audio/2022/10/25/audio_946b1a7f7e.mp3"/><div className="grain"/><div className="scene"><Scene/></div><button className="music" onClick={toggle}><span className={music?'bars playing':'bars'}><i/><i/><i/><i/></span>{music?'Music on':'Play music'}</button><button className="flower-tab" onClick={()=>{window.location.href="/flower"}}>A flower for you <span>✿</span></button>
 <section className="hero"><div className="hero-content"><p className="eyebrow">A LITTLE UNIVERSE, MADE FOR YOU</p><h1 className="hero-name">{HER_NAME}<b>.</b></h1><p className="hero-sub">Some feelings deserve their own universe.</p></div><div className="scroll-cue"><i/>SCROLL TO ENTER</div><span className="index">01 — INFINITE FEELING</span></section>
 <section className="words"><header><p className="eyebrow">A THOUSAND WAYS</p><h2>One feeling.<br/><em>Every language.</em></h2><p>Across every border, every alphabet, every little corner of this world — the meaning stays the same.</p></header><div className="word-grid">{WORDS.slice(0,36).map(([w,l],i)=><div className="word" key={l+i} style={{'--i':i}}><span>{w}</span><small>{l}</small></div>)}</div><p className="footnote">KEEP SCROLLING. WATCH EVERY WORD FIND ITS PLACE.</p></section>
 <section className="heart-section"><div className="heart-scroll-space"><div className="heart-stage"><div className="heart-stage-inner"><ParticleHeart/></div></div></div><div className="heart-caption"><p className="eyebrow">EVERY LITTLE WORD, FINDING ITS WAY TO YOU</p><h2>All these words.<br/><em>One heart.</em></h2><p>Different languages. One feeling.<br/>And somehow, every single one spells your name.</p></div><span className="heart-note">MADE OF LOVE · HELD BY YOU</span></section>
@@ -54,14 +84,4 @@ function FlowerPage(){
 }
 export default function App(){return window.location.pathname.startsWith("/flower")?<FlowerPage/>:<HomePage/>;}
 
-function pointsFor(i){
-  const total=1100;
-  const t=(i/total)*Math.PI*2;
-  const seed=n=>{const v=Math.sin((i+1)*n)*43758.5453;return v-Math.floor(v)};
-  const radius=.12+.88*Math.sqrt(seed(12.9898));
-  const x=16*Math.pow(Math.sin(t),3)*radius;
-  const y=(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*radius;
-  const depth=(seed(78.233)-.5)*105*Math.sqrt(1-radius*.45);
-  const unit=Math.min(14.5,window.innerWidth*.032);
-  return {x:x*unit,y:-y*unit,z:depth};
-}
+
